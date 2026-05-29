@@ -88,6 +88,7 @@ export function ProfilePage() {
                   <h3>{purchase.productName}</h3>
                   <p className="purchase-item__price">
                     {purchase.price.toLocaleString('ru-RU')} ₽
+                    {(purchase.quantity ?? 1) > 1 && ` × ${purchase.quantity}`}
                   </p>
                   <p className="purchase-item__date">
                     {new Date(purchase.purchasedAt).toLocaleString('ru-RU')}

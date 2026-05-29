@@ -1,11 +1,12 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { selectCurrentUser } from '../store/selectors';
+import { selectCartItemsCount, selectCurrentUser } from '../store/selectors';
 import { logout } from '../store/storeSlice';
 
 export function Layout() {
   const dispatch = useAppDispatch();
   const currentUser = useAppSelector(selectCurrentUser);
+  const cartCount = useAppSelector(selectCartItemsCount);
 
   return (
     <div className="app">
@@ -18,7 +19,14 @@ export function Layout() {
             <NavLink to="/" end className={({ isActive }) => (isActive ? 'nav__link active' : 'nav__link')}>
               Каталог
             </NavLink>
-            {currentUser && (
+            <NavLink
+              to="/cart"
+              className={({ isActive }) => (isActive ? 'nav__link active' : 'nav__link')}
+            >
+              Корзина
+              {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
+            </NavLink>
+            {!!currentUser && (
               <NavLink
                 to="/profile"
                 className={({ isActive }) => (isActive ? 'nav__link active' : 'nav__link')}

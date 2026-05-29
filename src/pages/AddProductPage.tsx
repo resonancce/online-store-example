@@ -3,7 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { selectPurchases } from '../store/selectors';
 import { addProduct, updateDeliveryStatus } from '../store/storeSlice';
-import { DELIVERY_STATUS_LABELS, type DeliveryStatus } from '../types';
+import {
+  ACCESSORY_TYPE_LABELS,
+  COMPANIES,
+  DELIVERY_STATUS_LABELS,
+  PRODUCT_CATEGORY_LABELS,
+  type AccessoryType,
+  type DeliveryStatus,
+  type ProductCategory,
+} from '../types';
 
 export function AddProductPage() {
   const dispatch = useAppDispatch();
@@ -13,6 +21,9 @@ export function AddProductPage() {
   const [photo, setPhoto] = useState('');
   const [description, setDescription] = useState('');
   const [price, setPrice] = useState('');
+  const [company, setCompany] = useState<string>(COMPANIES[0]);
+  const [category, setCategory] = useState<ProductCategory>('tshirt');
+  const [accessoryType, setAccessoryType] = useState<AccessoryType>('mug');
   const [success, setSuccess] = useState(false);
 
   const handleSubmit = (e: FormEvent) => {
@@ -26,6 +37,9 @@ export function AddProductPage() {
         photo,
         description,
         price: parsedPrice,
+        company,
+        category,
+        accessoryType: category === 'accessories' ? accessoryType : undefined,
       }),
     );
 
@@ -60,6 +74,53 @@ export function AddProductPage() {
               placeholder="Футболка Summer Vibes"
             />
           </label>
+          <label className="form__label">
+            Компания
+            <select
+              className="form__input"
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              required
+            >
+              {COMPANIES.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="form__label">
+            Тип товара
+            <select
+              className="form__input"
+              value={category}
+              onChange={(e) => setCategory(e.target.value as ProductCategory)}
+              required
+            >
+              {(Object.keys(PRODUCT_CATEGORY_LABELS) as ProductCategory[]).map((cat) => (
+                <option key={cat} value={cat}>
+                  {PRODUCT_CATEGORY_LABELS[cat]}
+                </option>
+              ))}
+            </select>
+          </label>
+          {category === 'accessories' && (
+            <label className="form__label">
+              Вид аксессуара
+              <select
+                className="form__input"
+                value={accessoryType}
+                onChange={(e) => setAccessoryType(e.target.value as AccessoryType)}
+                required
+              >
+                {(Object.keys(ACCESSORY_TYPE_LABELS) as AccessoryType[]).map((type) => (
+                  <option key={type} value={type}>
+                    {ACCESSORY_TYPE_LABELS[type]}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label className="form__label">
             URL фото
             <input
